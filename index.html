@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generátor prezentací Gemini Notebook | AI ve Výuce</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101b33'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -84,17 +85,18 @@
                         <div class="form-group">
                             <label for="deckFormat">Formát prezentace</label>
                             <select id="deckFormat">
-                                <option value="Presenter Slides">Snímky pro prezentujícího</option>
-                                <option value="Detailed Deck">Detailed Deck (podrobná prezentace s vysvětlením na slidech)</option>
+                                <option value="Presenter Slides">Snímky pro prezentujícího (Presenter Slides)</option>
+                                <option value="Detailed Deck">Podrobná prezentace (Detailed Deck)</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="deckLength">Délka prezentace</label>
                             <select id="deckLength">
                                 <option value="short">Krátká</option>
-                                <option value="default" selected>Standardní</option>
+                                <option value="default" selected>Výchozí</option>
                                 <option value="long">Dlouhá</option>
                             </select>
+                            <small class="field-hint">Volba „Dlouhá“ nemusí být dostupná na všech tarifech Gemini Notebooku.</small>
                         </div>
                     </div>
                     <div class="form-group">
@@ -114,6 +116,7 @@
                     <div class="form-group">
                         <label for="numSlides">Preferovaný počet slidů</label>
                         <input type="number" id="numSlides" value="10" min="3" max="60">
+                        <p class="field-warning" id="lengthSlidesWarning" role="status" hidden></p>
                     </div>
                     <div class="form-group">
                         <label for="contentOutline">Osnova / Co musí prezentace obsahovat</label>
@@ -321,7 +324,7 @@
                             <input type="checkbox" id="geminiNaming" checked>
                             <label for="geminiNaming">
                                 Používat pouze název „Gemini"
-                                <small>Bez čísel modelů (1.5, 2.0, atd.)</small>
+                                <small>Bez čísel verzí modelu</small>
                             </label>
                         </div>
                         <div class="form-group">
@@ -346,7 +349,7 @@
                 </div>
                 <section class="notebook-settings" aria-labelledby="notebookSettingsTitle">
                     <h3 id="notebookSettingsTitle">Nastavte v Gemini Notebooku</h3>
-                    <p class="notebook-settings-hint">Tyto hodnoty nastavte přímo v Gemini Notebooku.</p>
+                    <p class="notebook-settings-hint">Tyto hodnoty a výběr zdrojů nastavte přímo v Gemini Notebooku (Studio → Slide Deck).</p>
                     <pre id="notebookSettings" aria-live="polite"></pre>
                 </section>
                 <label class="prompt-label" for="generatedPrompt">Vlastní prompt</label>
@@ -355,8 +358,9 @@
                     <h3>Tipy pro lepší výsledky</h3>
                     <ul>
                         <li>Vyhněte se protichůdným vizuálním stylům (např. „minimalistický" + „detailní")</li>
-                        <li>Udržujte cíle konkrétní a měřitelné</li>
-                        <li>Vyberte tematický balíček odpovídající vaší cílové skupině</li>
+                        <li>Pokud je dostupná volba <strong>Review outline notes</strong>, zapněte ji pro kontrolu osnovy před finálním vygenerováním</li>
+                        <li>Při úpravách jednotlivých slidů přes <strong>Revise</strong> Gemini Notebook aktuálně nebere v úvahu zdroje – výstup vždy zkontrolujte</li>
+                        <li>Prezentaci lze stáhnout jako <strong>PDF</strong> nebo <strong>PowerPoint (.pptx)</strong>; jednotlivé slidy jsou uloženy jako obrázky</li>
                     </ul>
                 </div>
             </div>
