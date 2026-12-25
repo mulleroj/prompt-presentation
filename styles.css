@@ -297,22 +297,14 @@ h4 {
     transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 }
 
-.brand-link:hover,
 .site-footer a:hover {
     color: var(--accent-text-hover);
 }
 
-.brand-link:hover {
-    background: var(--accent-weak-hover);
-    border-color: var(--accent-border);
-    transform: translateY(-1px);
-}
-
-.brand-link:focus-visible,
 .site-footer a:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .header-copy {
@@ -1752,28 +1744,50 @@ textarea:focus-visible,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sp-3);
-    padding: 12px var(--sp-6);
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+    padding: 14px var(--sp-6);
     background: var(--chrome-footer-bg);
     border-top: 1px solid var(--border);
     color: var(--text-muted);
-    font-size: 0.76rem;
+    font-size: 0.78rem;
 }
 
 .site-footer p {
     margin: 0;
 }
 
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    color: var(--text-muted);
+}
+
+.footer-sep {
+    opacity: 0.5;
+}
+
 .site-footer a {
     color: var(--text-secondary);
     text-decoration: underline;
     text-underline-offset: 3px;
+    transition: color var(--transition);
 }
 
 .human-in-the-loop {
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: 0.71rem;
     letter-spacing: 0.08em;
+    white-space: nowrap;
 }
 
 /* ========================================
