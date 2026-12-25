@@ -532,7 +532,7 @@ textarea {
 .style-picker-column, .style-catalog-controls { min-width: 0; }
 .style-recommendations { min-width: 0; margin: 0; padding: 0; border: 0; }
 .style-recommendations legend { margin-bottom: var(--sp-3); color: var(--text); font-size: .9rem; font-weight: 600; }
-.style-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.style-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
 .style-card-grid[hidden] { display: none; }
 .style-card { position: relative; display: flex; min-width: 0; min-height: 142px; flex-direction: column; gap: 6px; padding: 9px; border: 1px solid var(--border-control); border-radius: var(--r-md); background: rgba(255,255,255,.025); cursor: pointer; transition: border-color var(--transition), background var(--transition); }
 .style-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
@@ -540,7 +540,7 @@ textarea {
 .style-card input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .style-card:has(input:focus-visible) { outline: 2px solid var(--accent-mint); outline-offset: 3px; }
 .style-card-thumb { display: flex; aspect-ratio: 16 / 10; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--r-sm); background: #0b1425; color: var(--text-secondary); font-size: .68rem; text-align: center; }
-.style-card-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.style-card-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .style-card-thumb img[hidden] { display: none; }
 .style-card-thumb.has-image .style-thumb-fallback { display: none; }
 .style-thumb-fallback { padding: 6px; }
@@ -552,9 +552,12 @@ textarea {
 .style-select-group { display: flex; flex-direction: column; gap: 6px; margin-top: var(--sp-3); }
 .style-select-group[hidden] { display: none; }
 .style-preview { align-self: start; min-width: 0; padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-md); background: rgba(9,16,30,.58); }
-.style-preview h3 { margin: 0 0 var(--sp-3); color: var(--text); font-size: .9rem; }
-.style-preview-image { display: grid; aspect-ratio: 16 / 10; max-height: 280px; min-height: 0; place-items: center; overflow: hidden; border: 1px solid var(--border-control); border-radius: var(--r-sm); background: #0b1425; }
-.style-preview-image img { width: 100%; height: 100%; object-fit: contain; }
+.style-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 var(--sp-3); }
+.style-preview h3 { margin: 0; color: var(--text); font-size: .9rem; }
+.style-preview-status { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-control); background: rgba(255,255,255,.05); color: var(--text-secondary); font-size: .68rem; font-weight: 600; letter-spacing: .02em; }
+.style-preview-status.is-selected { border-color: rgba(255,199,89,.45); background: rgba(255,199,89,.12); color: var(--accent); }
+.style-preview-image { display: grid; aspect-ratio: 16 / 10; min-height: 0; place-items: center; overflow: hidden; border: 1px solid var(--border-control); border-radius: var(--r-sm); background: #0b1425; }
+.style-preview-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .style-preview-image img[hidden] { display: none; }
 .style-preview-fallback { display: flex; min-height: 100px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; color: var(--text-secondary); font-size: .78rem; text-align: center; }
 .style-preview-fallback[hidden] { display: none; }
@@ -601,7 +604,7 @@ textarea {
 
     #step4 {
         grid-area: output;
-        align-self: stretch;
+        align-self: start;
         margin: var(--sp-6) var(--sp-6) var(--sp-6) 0;
         border: 1px solid var(--border);
         border-radius: var(--r-lg);
@@ -631,12 +634,12 @@ textarea {
     .style-preview { grid-column: 2; grid-row: 1 / span 2; }
 
     body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-explorer {
-        grid-template-columns: minmax(380px, .95fr) minmax(380px, 1.05fr);
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
         align-items: start;
     }
-    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-more-toggle { grid-column: 1 / -1; grid-row: 1; }
-    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-browser { grid-column: 1; grid-row: 2; }
-    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-preview { grid-column: 2; grid-row: 2; }
+    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-browser { grid-column: 1; grid-row: 1; }
+    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-more-toggle { grid-column: 1; grid-row: 2; justify-self: start; align-self: start; margin-top: 0; }
+    body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-preview { grid-column: 2; grid-row: 1 / span 2; }
     body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-recommendations { grid-column: 1 / -1; grid-row: 3; }
 }
 
@@ -1459,7 +1462,7 @@ textarea:focus-visible,
 
 @media (min-width: 921px) {
     body:has(#modeAdvanced:checked) .style-explorer {
-        grid-template-columns: minmax(340px, 1fr) minmax(360px, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
     }
 
     body:has(#modeAdvanced:checked) .style-browser {
@@ -1470,6 +1473,21 @@ textarea:focus-visible,
     body:has(#modeAdvanced:checked) .style-preview {
         grid-column: 2;
         grid-row: 1;
+    }
+
+    #step3 .advanced-block {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sp-3) var(--sp-4);
+        align-items: start;
+    }
+
+    #step3 .advanced-block[hidden] {
+        display: none;
+    }
+
+    #step3 .advanced-block-label {
+        grid-column: 1 / -1;
     }
 }
 

@@ -879,6 +879,13 @@
 
         function renderStylePreview(id) {
             const meta = getIllustrationMeta(id);
+            const selectedId = document.getElementById('illustrationPreset')?.value;
+            const statusEl = document.getElementById('stylePreviewStatus');
+            if (statusEl) {
+                const isSelected = id === selectedId;
+                statusEl.textContent = isSelected ? 'Vybráno' : 'Náhled';
+                statusEl.classList.toggle('is-selected', isSelected);
+            }
             document.getElementById('stylePreviewName').textContent = meta.labelCs;
             document.getElementById('stylePreviewDescription').textContent = RECOMMENDED_ILLUSTRATIONS.includes(id)
                 ? 'Vhodné pro ' + meta.descriptionCs
