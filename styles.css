@@ -278,41 +278,44 @@ h4 {
     min-width: 0;
 }
 
-.brand-link {
+.brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 11px;
     flex: 0 0 auto;
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-border);
-    background: var(--accent-weak);
-    color: var(--accent-text);
-    font-size: 0.85rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: var(--highlight-top);
-    transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    padding-right: var(--sp-4);
+    border-right: 1px solid var(--border-strong);
 }
 
-.brand-link:hover,
+.brand-mascot {
+    width: 44px;
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.brand-wordmark {
+    width: 196px;
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
+    transition: filter var(--transition);
+}
+
+/* Invert dark-teal wordmark on dark surfaces so it stays crisp and legible */
+:root:not([data-theme="light"]) .brand-wordmark {
+    filter: brightness(0) invert(0.95);
+}
+
 .site-footer a:hover {
     color: var(--accent-text-hover);
 }
 
-.brand-link:hover {
-    background: var(--accent-weak-hover);
-    border-color: var(--accent-border);
-    transform: translateY(-1px);
-}
-
-.brand-link:focus-visible,
 .site-footer a:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .header-copy {
@@ -1752,28 +1755,50 @@ textarea:focus-visible,
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sp-3);
-    padding: 12px var(--sp-6);
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+    padding: 14px var(--sp-6);
     background: var(--chrome-footer-bg);
     border-top: 1px solid var(--border);
     color: var(--text-muted);
-    font-size: 0.76rem;
+    font-size: 0.78rem;
 }
 
 .site-footer p {
     margin: 0;
 }
 
+.footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    color: var(--text-muted);
+}
+
+.footer-sep {
+    opacity: 0.5;
+}
+
 .site-footer a {
     color: var(--text-secondary);
     text-decoration: underline;
     text-underline-offset: 3px;
+    transition: color var(--transition);
 }
 
 .human-in-the-loop {
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: 0.71rem;
     letter-spacing: 0.08em;
+    white-space: nowrap;
 }
 
 /* ========================================
@@ -1832,6 +1857,19 @@ textarea:focus-visible,
         align-items: flex-start;
         flex-direction: column;
         gap: var(--sp-2);
+    }
+
+    .brand-lockup {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .brand-mascot {
+        width: 38px;
+    }
+
+    .brand-wordmark {
+        width: 170px;
     }
 
     .header h1 {
