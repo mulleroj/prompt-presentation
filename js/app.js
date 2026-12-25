@@ -1606,3 +1606,46 @@
                 closeModal();
             }
         });
+
+        // Dark / Light theme toggle persisted in localStorage.
+        const THEME_STORAGE_KEY = 'gemini_prompt_theme';
+
+        function applyTheme(theme) {
+            const normalized = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = normalized;
+            const btn = document.getElementById('themeToggle');
+            if (!btn) return;
+            const isLight = normalized === 'light';
+            const icon = btn.querySelector('.theme-icon');
+            const label = btn.querySelector('.theme-label');
+            btn.setAttribute('aria-pressed', String(isLight));
+            btn.setAttribute('aria-label', isLight ? 'Přepnout na tmavý motiv' : 'Přepnout na světlý motiv');
+            if (icon) icon.textContent = isLight ? '🌙' : '☀️';
+            if (label) label.textContent = isLight ? 'Tmavý' : 'Světlý';
+        }
+
+        function initThemeToggle() {
+            let saved = 'dark';
+            try {
+                const stored = localStorage.getItem(THEME_STORAGE_KEY);
+                if (stored === 'light' || stored === 'dark') saved = stored;
+            } catch (_) {
+                // localStorage may be unavailable in restricted contexts.
+            }
+            applyTheme(saved);
+
+            const btn = document.getElementById('themeToggle');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+                applyTheme(next);
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, next);
+                } catch (_) {
+                    // Ignore storage errors silently.
+                }
+            });
+        }
+
+        initThemeToggle();
+

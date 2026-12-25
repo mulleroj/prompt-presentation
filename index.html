@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generátor prezentací Gemini Notebook | AI ve Výuce</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101b33'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="styles.css?v=20261225-3">
+    <link rel="stylesheet" href="styles.css?v=20261225-6">
 </head>
 <body>
     <div class="app-container">
@@ -34,6 +34,10 @@
                     <optgroup label="Vlastní presety" id="customPresetsGroup"></optgroup>
                 </select>
                 <button class="btn btn-small" onclick="openManagePresets()">⚙️ Spravovat</button>
+                <button type="button" class="btn btn-small btn-theme" id="themeToggle" aria-pressed="false" aria-label="Přepnout na světlý motiv">
+                    <span class="theme-icon" aria-hidden="true">☀️</span>
+                    <span class="theme-label">Světlý</span>
+                </button>
             </div>
         </header>
 
@@ -442,6 +446,6 @@
          JAVASCRIPT
          ======================================== -->
     <div class="sr-only" id="modeAnnounce" role="status" aria-live="polite"></div>
-    <script src="js/app.js?v=20261225-2"></script>
+    <script src="js/app.js?v=20261225-3"></script>
 </body>
 </html>
