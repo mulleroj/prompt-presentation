@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Generátor prezentací Gemini Notebook | AI ve Výuce</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101b33'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261225">
 </head>
 <body>
     <div class="app-container">
@@ -81,14 +81,14 @@
                         <label for="topic">Téma / Název</label>
                         <input type="text" id="topic" placeholder="např. Úvod do strojového učení">
                     </div>
+                    <div class="form-group">
+                        <label for="deckFormat">Formát prezentace</label>
+                        <select id="deckFormat">
+                            <option value="Presenter Slides">Snímky pro prezentujícího (Presenter Slides)</option>
+                            <option value="Detailed Deck">Podrobná prezentace (Detailed Deck)</option>
+                        </select>
+                    </div>
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="deckFormat">Formát prezentace</label>
-                            <select id="deckFormat">
-                                <option value="Presenter Slides">Snímky pro prezentujícího (Presenter Slides)</option>
-                                <option value="Detailed Deck">Podrobná prezentace (Detailed Deck)</option>
-                            </select>
-                        </div>
                         <div class="form-group">
                             <label for="deckLength">Délka prezentace</label>
                             <select id="deckLength">
@@ -98,19 +98,19 @@
                             </select>
                             <small class="field-hint">Volba „Dlouhá“ nemusí být dostupná na všech tarifech Gemini Notebooku.</small>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="outputLanguage">Jazyk výstupu</label>
-                        <select id="outputLanguage">
-                            <option value="Czech" selected>Čeština</option>
-                            <option value="English">Angličtina</option>
-                            <option value="German">Němčina</option>
-                            <option value="French">Francouzština</option>
-                            <option value="Spanish">Španělština</option>
-                            <option value="custom">Vlastní...</option>
-                        </select>
-                        <div class="custom-language-wrapper" id="customLanguageWrapper">
-                            <input type="text" id="customLanguage" placeholder="Zadejte vlastní jazyk...">
+                        <div class="form-group">
+                            <label for="outputLanguage">Jazyk výstupu</label>
+                            <select id="outputLanguage">
+                                <option value="Czech" selected>Čeština</option>
+                                <option value="English">Angličtina</option>
+                                <option value="German">Němčina</option>
+                                <option value="French">Francouzština</option>
+                                <option value="Spanish">Španělština</option>
+                                <option value="custom">Vlastní...</option>
+                            </select>
+                            <div class="custom-language-wrapper" id="customLanguageWrapper">
+                                <input type="text" id="customLanguage" placeholder="Zadejte vlastní jazyk...">
+                            </div>
                         </div>
                     </div>
                     <div class="form-group">
@@ -439,6 +439,6 @@
          JAVASCRIPT
          ======================================== -->
     <div class="sr-only" id="modeAnnounce" role="status" aria-live="polite"></div>
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=20261225"></script>
 </body>
 </html>

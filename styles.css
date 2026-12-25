@@ -602,7 +602,9 @@ textarea {
     #step4 {
         grid-area: output;
         align-self: stretch;
-        border-left: 1px solid var(--border);
+        margin: var(--sp-6) var(--sp-6) var(--sp-6) 0;
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
     }
 
     #step3 {
@@ -616,17 +618,17 @@ textarea {
 }
 
 @media (min-width: 1200px) {
-    .style-explorer { grid-template-columns: minmax(170px, .65fr) minmax(0, 2.25fr) minmax(260px, 1fr); gap: var(--sp-4); }
+    .style-explorer { grid-template-columns: minmax(0, 2.35fr) minmax(270px, 1fr); gap: var(--sp-4); }
     .style-picker-column { display: contents; }
     .style-select-group { grid-column: 1; grid-row: 2; }
-    .style-more-toggle { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; }
-    .style-recommendations { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+    .style-recommendations { grid-column: 1; grid-row: 1; min-width: 0; }
+    .style-more-toggle { grid-column: 1; grid-row: 2; justify-self: start; align-self: start; margin-top: 0; }
     .style-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .style-card { min-height: 0; padding: 7px; }
     .style-card:has(input:checked) { padding: 6px; }
     .style-card-title { font-size: .76rem; }
     .style-card-description { font-size: .66rem; }
-    .style-preview { grid-column: 3; grid-row: 1 / span 2; }
+    .style-preview { grid-column: 2; grid-row: 1 / span 2; }
 
     body:has(#styleMoreToggle[aria-expanded="true"]):not(:has(#modeAdvanced:checked)) .style-explorer {
         grid-template-columns: minmax(380px, .95fr) minmax(380px, 1.05fr);
@@ -1441,7 +1443,7 @@ textarea:focus-visible,
 @media (min-width: 921px) {
     .style-catalog-controls { display: contents; }
     .style-browser { grid-column: 1; grid-row: 2; }
-    .style-more-toggle { grid-column: 1; grid-row: 1; justify-self: start; }
+    .style-more-toggle { grid-column: 1; grid-row: 2; justify-self: start; }
     body:has(#modeAdvanced:checked) .style-browser { grid-row: 1 / span 2; }
 }
 
