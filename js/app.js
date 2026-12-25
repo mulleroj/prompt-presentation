@@ -159,8 +159,8 @@
         // Human-readable prompt instructions for internal enum keys, so the
         // generated prompt never leaks raw values like "default" or "beginner".
         const FORMAT_UI_LABELS = {
-            'Presenter Slides': 'Snímky pro prezentujícího',
-            'Detailed Deck': 'Podrobná prezentace'
+            'Presenter Slides': 'Snímky pro prezentujícího (Presenter Slides)',
+            'Detailed Deck': 'Podrobná prezentace (Detailed Deck)'
         };
         const KNOWLEDGE_PROMPT_LABELS = {
             'beginner': 'beginners with little or no prior knowledge',
@@ -1010,7 +1010,7 @@
          * Generate the final prompt
          */
         function generatePrompt() {
-            const state = getFormState();
+            const state = normalizeState(getFormState(), DEFAULT_STATE);
             const lines = [];
 
             // Append a "## Title" section only when it has at least one line,
@@ -1079,7 +1079,7 @@
             // 9) Terminology & notes (user content clearly under its own header).
             const notes = [];
             if (state.geminiNaming) {
-                notes.push('- When referring to Gemini, use only the name "Gemini" (no version numbers such as 1.5 or 2.0).');
+                notes.push('- When referring to Gemini, use only the name "Gemini" (no model version numbers).');
             }
             if (state.additionalTerminology) {
                 state.additionalTerminology.split('\n').map(l => l.trim()).filter(Boolean)
@@ -1091,7 +1091,7 @@
             if (state.visualConsistency) {
                 lines.push('Keep the illustration style and atmosphere consistent across every slide.');
             }
-            lines.push('Do not explain your process and do not add extra slides.');
+            lines.push('Do not explain your process and do not add filler slides.');
 
             // Set output
             const promptText = lines.join('\n');
@@ -1102,14 +1102,30 @@
             document.getElementById('notebookSettings').textContent = [
                 `Formát: ${FORMAT_UI_LABELS[state.deckFormat] || FORMAT_UI_LABELS['Presenter Slides']}`,
                 `Délka: ${{ short: 'Krátká', default: 'Výchozí', long: 'Dlouhá' }[state.deckLength]}`,
-                `Jazyk: ${languageLabels[language] || language || 'Čeština'}`
+                `Jazyk: ${languageLabels[language] || language || 'Čeština'}`,
+                `Zdroje: Vyberte jen zdroje relevantní pro toto téma`
             ].join('\n');
+
+            updateLengthSlidesWarning(state);
 
             // Keep the "advanced settings active" notice in sync with the
             // current values (covers typing, reset, preset load and import,
             // which all funnel through generatePrompt). UI-only; never affects
             // the prompt above.
             updateAdvNotice();
+        }
+
+        function updateLengthSlidesWarning(state) {
+            const el = document.getElementById('lengthSlidesWarning');
+            if (!el) return;
+            let msg = '';
+            if (state.deckLength === 'short' && state.numSlides > 15) {
+                msg = 'Pozor: zvolili jste krátkou délku, ale preferujete přes 15 slidů. Zvažte změnu délky na Výchozí nebo nižší počet slidů.';
+            } else if (state.deckLength === 'long' && state.numSlides < 8) {
+                msg = 'Pozor: zvolili jste dlouhou délku, ale preferujete méně než 8 slidů. Zvažte kratší délku nebo vyšší počet slidů.';
+            }
+            el.textContent = msg;
+            el.hidden = !msg;
         }
 
         // ========================================
@@ -1367,7 +1383,7 @@
         }
 
         function exportPreset() {
-            const state = getFormState();
+            const state = normalizeState(getFormState(), DEFAULT_STATE);
             const data = {
                 name: state.topic || 'Nepojmenovaný preset',
                 exportedAt: new Date().toISOString(),
