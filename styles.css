@@ -278,23 +278,34 @@ h4 {
     min-width: 0;
 }
 
-.brand-link {
+.brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 11px;
     flex: 0 0 auto;
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-border);
-    background: var(--accent-weak);
-    color: var(--accent-text);
-    font-size: 0.85rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: var(--highlight-top);
-    transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    padding-right: var(--sp-4);
+    border-right: 1px solid var(--border-strong);
+}
+
+.brand-mascot {
+    width: 44px;
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.brand-wordmark {
+    width: 196px;
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
+    transition: filter var(--transition);
+}
+
+/* Invert dark-teal wordmark on dark surfaces so it stays crisp and legible */
+:root:not([data-theme="light"]) .brand-wordmark {
+    filter: brightness(0) invert(0.95);
 }
 
 .site-footer a:hover {
@@ -1846,6 +1857,19 @@ textarea:focus-visible,
         align-items: flex-start;
         flex-direction: column;
         gap: var(--sp-2);
+    }
+
+    .brand-lockup {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .brand-mascot {
+        width: 38px;
+    }
+
+    .brand-wordmark {
+        width: 170px;
     }
 
     .header h1 {
