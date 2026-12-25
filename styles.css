@@ -563,29 +563,53 @@ textarea {
 .style-preview p { margin: 0; color: var(--text-secondary); font-size: .8rem; line-height: 1.5; }
 .style-preview .style-preview-en { margin-top: 8px; color: var(--text-muted); font-size: .72rem; }
 
-/* Appearance uses the full form panel while its step is active. */
+/* Desktop layout: steps 1–2 beside step 4 (Výsledek), step 3 (Vzhled) always full width below.
+   This keeps layout geometry fixed during scrolling so the style picker and preview never jump. */
 @media (min-width: 921px) {
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) .main-content {
-        flex-direction: column;
+    .main-content {
+        display: grid;
+        grid-template-columns: minmax(420px, 660px) minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "notice output"
+            "step1  output"
+            "step2  output"
+            "step3  step3";
+        align-items: start;
         overflow: visible;
     }
 
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) .form-panel {
-        width: 100%;
-        max-width: none;
-        min-width: 0;
-        max-height: none;
-        overflow: visible;
-        border-right: 0;
+    .form-panel,
+    #promptForm {
+        display: contents;
     }
 
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) #step3 {
-        width: 100%;
-        max-width: none;
+    .adv-notice {
+        grid-area: notice;
+        margin: var(--sp-4) var(--sp-6) 0;
     }
 
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) #step4 {
-        display: none;
+    #step1 {
+        grid-area: step1;
+        margin: var(--sp-6) var(--sp-6) var(--sp-4);
+    }
+
+    #step2 {
+        grid-area: step2;
+        margin: 0 var(--sp-6) var(--sp-6);
+    }
+
+    #step4 {
+        grid-area: output;
+        align-self: stretch;
+        border-left: 1px solid var(--border);
+    }
+
+    #step3 {
+        grid-area: step3;
+        width: auto;
+        max-width: none;
+        margin: var(--sp-4) var(--sp-6) var(--sp-6);
     }
 
     .style-explorer { grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -639,19 +663,6 @@ textarea {
     .style-picker-column,
     .style-recommendations,
     .style-preview { grid-column: 1; grid-row: auto; }
-
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) .main-content {
-        overflow: visible;
-    }
-
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) .form-panel {
-        max-height: none;
-        overflow: visible;
-    }
-
-    body:has(.step-nav-btn[aria-current="step"][data-step="step3"]) #step4 {
-        display: none;
-    }
 }
 
 @media (min-width: 561px) and (max-width: 920px) {
